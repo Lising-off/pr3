@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Практическая работа №3 — Узлы и события</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; min-height: 90vh; }
+    main { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th[data-sort] { cursor: pointer; background: #f0f0f0; }
+    .highlight { background-color: #fff3cd; }
+    .hidden { display: none; }
+    .top { color: #d97706; font-weight: bold; }
+    #auth { margin-bottom: 15px; padding: 10px; background: #eef; display: flex; justify-content: space-between; align-items: center; }
+    #login { margin-bottom: 15px; padding: 15px; border: 1px solid #999; background: #fafafa; }
+    footer { margin-top: 30px; color: #666; padding-top: 10px; border-top: 1px solid #eee; }
+    .odd { background-color: #f4f4f4; }
+    .controls { margin: 10px 0; display: flex; gap: 10px; }
+    input, select, button { padding: 5px 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Библиотека колледжа</h1>
+    <div id="auth">
+      <span id="user-greeting">Вы не авторизованы</span>
+      <button id="login-toggle" type="button">Войти</button>
+    </div>
+    <form id="login" class="hidden">
+      <input type="text" id="login-name" placeholder="Введите имя" value="Анна">
+      <button type="submit">Подтвердить</button>
+    </form>
+  </header>
+
+  <main>
+    <h2>Каталог книг</h2>
+    <div class="controls">
+      <input type="text" id="q" placeholder="Поиск по названию или автору...">
+      <select id="genre-filter">
+        <option value="">Все жанры</option>
+        <option value="Роман">Роман</option>
+        <option value="Повесть">Повесть</option>
+        <option value="Фантастика">Фантастика</option>
+        <option value="Антиутопия">Антиутопия</option>
+      </select>
+    </div>
+
+    <table id="catalog">
+      <thead>
+        <tr>
+          <th data-sort="id">ID</th>
+          <th data-sort="title">Название</th>
+          <th>Автор</th>
+          <th data-sort="year">Год</th>
+          <th>Жанр</th>
+          <th data-sort="rating">Рейтинг</th>
+          <th>Действие</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Мои книги</h2>
+    <ul id="my-list"></ul>
+
+    <h3>История</h3>
+    <ul id="history"></ul>
+  </main>
+
+  <footer>© <span id="year">2000</span></footer>
+
+  <template id="my-book-tpl">
+    <li><span class="title"></span> — взята <span class="date"></span></li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
